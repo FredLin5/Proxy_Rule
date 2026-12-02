@@ -1,0 +1,14 @@
+#!name=本机开发服务回环（SideStore 0.6.4 适配）
+#!desc=把 Loon 隧道对端 IP 和 LocalDevVPN 默认的 10.7.0.1 都回环到本机，供 SideStore 挂载 Developer Disk Image / 续签使用
+#!icon=https://raw.githubusercontent.com/ios151/Scripting/main/dev-loopback/modules/dev-loopback.png
+#!author=大肥鱼
+#!homepage=https://nsloon.app/docs/General/#include-tun
+#!loon_version=3.5.3(1007)
+
+[General]
+ipv6-vif = off
+include-tun = 10.7.0.1/32,198.19.0.2/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
+198.19.0.2 = reflect
